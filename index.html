@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Traders | Coca-Cola Distributor</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E4131A;--red-dark:#B00E13;--black:#0A0A0A;--cream:#FFF3EF;--gray:#6B6B6B;--line:#EAEAEA;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;color:var(--black);background:#fff;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,.display{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:.95;}
+a{text-decoration:none;color:inherit;}button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.hidden{display:none!important;}
+.container{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+/* NAV */
+#navbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-badge{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Anton';font-size:15px;}
+.logo-text b{display:block;font-size:16px;line-height:1.1;}
+.logo-text span{display:block;font-size:10px;color:var(--gray);letter-spacing:1px;}
+.nav-links{display:none;gap:26px;font-size:14px;font-weight:500;}
+.nav-links a{cursor:pointer;}
+.nav-links a.active{color:var(--red);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.icon-btn{position:relative;font-size:20px;}
+.cart-count{position:absolute;top:-8px;right:-10px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:50%;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+@media(min-width:820px){.nav-links{display:flex;}#mobileMenuBtn{display:none;}}
+#mobileMenuBtn{font-size:22px;}
+#mobileMenu{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:99;}
+#mobileMenu.open{display:flex;}
+#mobileMenu a{padding:14px 20px;border-top:1px solid var(--line);font-weight:500;cursor:pointer;}
+
+/* HERO SCROLL */
+#hero{position:relative;background:linear-gradient(180deg,#FFF3EF 0%,#FFE9E3 100%);overflow:visible;}
+#heroScrollTrack{height:220vh;position:relative;}
+#heroSticky{position:sticky;top:66px;height:calc(100vh - 66px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;}
+.ghost-word{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-family:'Anton';font-size:22vw;color:rgba(228,19,26,.07);white-space:nowrap;pointer-events:none;z-index:1;}
+
+/* CSS BOTTLE */
+.bottle-stage{position:absolute;top:4%;right:6%;width:300px;height:80%;display:flex;justify-content:center;align-items:flex-start;z-index:5;pointer-events:none;}
+@media(max-width:768px){.bottle-stage{right:50%;transform:translateX(50%);width:220px;}}
+#bottleWrap{position:relative;width:200px;height:420px;transition:transform .1s linear;}
+.cap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:46px;background:linear-gradient(90deg,#c00d12,#ff3b40 45%,#c00d12);border-radius:8px 8px 3px 3px;z-index:6;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Anton';font-size:10px;letter-spacing:1px;}
+.neck{position:absolute;top:42px;left:50%;transform:translateX(-50%);width:64px;height:34px;background:linear-gradient(90deg,#b9b9b9,#f2f2f2 50%,#b9b9b9);}
+.body-b{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:200px;height:330px;background:linear-gradient(90deg,#a90c10,#ff2e34 45%,#8d090d);border-radius:26px 26px 22px 22px;box-shadow:0 30px 60px rgba(228,19,26,.35);}
+.label{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:170px;height:120px;background:#0A0A0A;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;}
+.label b{font-family:'Anton';font-size:30px;}
+.label i{font-style:normal;font-family:'Anton';font-size:15px;letter-spacing:2px;}
+.label small{font-size:8px;letter-spacing:2px;color:#bbb;margin-top:4px;}
+.bubble{position:absolute;background:rgba(255,255,255,.75);border-radius:50%;opacity:0;}
+.fizz{position:absolute;top:60px;left:50%;width:4px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));height:0;transform:translateX(-50%);z-index:4;}
+
+.scroll-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:30vh;text-align:center;font-size:11px;letter-spacing:2px;color:var(--gray);z-index:6;}
+.scroll-hint .bar{width:2px;height:34px;background:var(--gray);margin:8px auto 0;opacity:.5;}
+
+.hero-copy{position:relative;z-index:10;padding:0 20px 64px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:#fff;font-size:11px;padding:6px 12px;border-radius:20px;letter-spacing:1px;margin-bottom:16px;}
+.eyebrow .dot{width:7px;height:7px;background:var(--red);border-radius:50%;}
+.hero-copy h1{font-size:52px;}
+@media(max-width:600px){.hero-copy h1{font-size:42px;}}
+.hero-copy h1 .accent{color:var(--red);}
+.hero-copy p{max-width:430px;color:var(--gray);font-size:15px;margin:14px 0 22px;}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{padding:14px 22px;border-radius:30px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--red);color:#fff;}
+.btn-outline{border:1.5px solid var(--black);}
+.trust-row{display:flex;gap:22px;margin-top:22px;font-size:12.5px;color:var(--gray);flex-wrap:wrap;}
+
+/* MARQUEE */
+.marquee{background:var(--black);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;}
+.marquee-track{display:inline-flex;gap:40px;animation:scrollLeft 18s linear infinite;font-family:'Anton';font-size:26px;}
+.marquee-track span{display:inline-flex;align-items:center;gap:40px;}
+.marquee-track i{color:var(--red);font-style:normal;}
+@keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* FEATURES */
+.feature-grid{display:grid;grid-template-columns:1fr;gap:14px;padding:40px 20px;max-width:1200px;margin:0 auto;}
+@media(min-width:700px){.feature-grid{grid-template-columns:repeat(4,1fr);}}
+.feature-card{border:1px solid var(--line);border-radius:14px;padding:20px;}
+.feature-card .ficon{font-size:22px;margin-bottom:10px;}
+.feature-card h3{font-family:'Poppins';font-weight:700;font-size:15px;margin-bottom:6px;}
+.feature-card p{font-size:13px;color:var(--gray);}
+
+/* PRODUCTS */
+.section-pad{padding:20px 20px 60px;max-width:1200px;margin:0 auto;}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.section-eyebrow{color:var(--red);font-size:12px;font-weight:700;letter-spacing:1.5px;}
+.section-head h2{font-size:34px;}
+.product-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+@media(min-width:680px){.product-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:1000px){.product-grid{grid-template-columns:1fr 1fr 1fr;}}
+.pcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;}
+.pcard-media{height:200px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Anton';font-size:30px;text-align:center;padding:10px;}
+.badge{position:absolute;top:10px;left:10px;background:#0A0A0A;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;}
+.badge-brand{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:10px;font-weight:600;padding:4px 9px;border-radius:20px;letter-spacing:.5px;}
+.pcard-body{padding:16px;flex:1;display:flex;flex-direction:column;}
+.pcard-body h3{font-family:'Poppins';font-weight:700;font-size:17px;margin-bottom:4px;}
+.pcard-body p.desc{font-size:12.5px;color:var(--gray);margin-bottom:10px;}
+.variant-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.variant-pill{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:11.5px;font-weight:600;}
+.variant-pill.active{background:var(--black);color:#fff;border-color:var(--black);}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.price-row .price{font-family:'Anton';font-size:24px;color:var(--red);}
+.price-row .mrp{font-size:12px;color:#aaa;text-decoration:line-through;margin-left:6px;}
+.add-btn{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;}
+
+/* BULK CTA */
+.bulk-cta{background:var(--red);color:#fff;padding:80px 20px;position:relative;overflow:hidden;}
+.bulk-cta .big-ghost{position:absolute;right:-20px;top:0;font-family:'Anton';font-size:160px;color:rgba(255,255,255,.12);line-height:.9;pointer-events:none;}
+.bulk-cta h2{font-size:44px;margin-bottom:14px;}
+.bulk-cta p{max-width:420px;opacity:.9;margin-bottom:24px;}
+.btn-black{background:var(--black);color:#fff;border-radius:30px;padding:14px 26px;font-weight:600;display:inline-block;}
+
+/* FOOTER */
+footer{background:var(--black);color:#fff;padding:50px 20px 20px;}
+.foot-grid{max-width:1200px;margin:0 auto;display:grid;gap:30px;grid-template-columns:1fr;}
+@media(min-width:800px){.foot-grid{grid-template-columns:2fr 1fr 1fr;}}
+.foot-grid p{color:#aaa;font-size:13.5px;margin-top:12px;max-width:420px;}
+.foot-h{font-size:12px;letter-spacing:2px;color:#888;margin-bottom:14px;}
+.foot-grid a{display:block;margin-bottom:10px;font-size:14px;cursor:pointer;}
+.copyright{text-align:center;color:#777;font-size:12px;margin-top:40px;border-top:1px solid #222;padding-top:18px;}
+
+/* PAGES */
+.page{min-height:60vh;padding:50px 20px;max-width:1200px;margin:0 auto;}
+.page h2{font-size:38px;margin-bottom:24px;}
+.track-row{display:flex;gap:10px;flex-wrap:wrap;}
+.track-row input{flex:1;min-width:220px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;}
+#trackResult{margin-top:26px;}
+.status-steps{display:flex;gap:0;margin:18px 0;flex-wrap:wrap;}
+.step{flex:1;min-width:90px;text-align:center;font-size:12px;padding-top:26px;position:relative;color:#aaa;}
+.step::before{content:'';width:16px;height:16px;border-radius:50%;background:#ddd;position:absolute;top:0;left:50%;transform:translateX(-50%);}
+.step.done{color:var(--black);font-weight:600;}
+.step.done::before{background:var(--red);}
+
+/* CART DRAWER */
+#cartDrawer{position:fixed;top:0;right:-420px;width:min(420px,100%);height:100vh;background:#fafafa;z-index:200;transition:right .3s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.15);}
+#cartDrawer.open{right:0;}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:#fff;}
+.cart-head h3{font-size:20px;}
+.cart-items{flex:1;overflow-y:auto;padding:16px 20px;}
+.cart-empty{text-align:center;color:#aaa;padding:80px 0;}
+.citem{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;align-items:center;}
+.citem .cthumb{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Anton';font-size:11px;text-align:center;flex-shrink:0;}
+.citem .cinfo{flex:1;}
+.citem .cinfo b{font-size:13.5px;display:block;}
+.citem .cinfo span{font-size:11.5px;color:var(--gray);}
+.qty-ctrl{display:flex;align-items:center;gap:8px;}
+.qty-ctrl button{width:26px;height:26px;border-radius:50%;background:#eee;font-weight:700;}
+.cart-foot{background:#fff;border-top:1px solid var(--line);padding:16px 20px;}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;}
+.checkout-btn{width:100%;background:var(--red);color:#fff;padding:14px;border-radius:30px;font-weight:700;font-size:15px;}
+#checkoutForm input,#checkoutForm textarea,#checkoutForm select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;font-family:inherit;font-size:13.5px;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;opacity:0;pointer-events:none;transition:.3s;}
+.overlay.show{opacity:1;pointer-events:auto;}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--black);color:#fff;padding:12px 22px;border-radius:30px;font-size:13.5px;z-index:300;transition:.3s;opacity:0;}
+#toast.show{transform:translate(-50%,0);opacity:1;}
+
+/* ADMIN */
+#adminView{display:flex;min-height:100vh;}
+.admin-side{width:230px;background:var(--black);color:#fff;padding:20px 14px;flex-shrink:0;}
+.admin-side .nav-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:4px;cursor:pointer;color:#ccc;}
+.admin-side .nav-item.active{background:var(--red);color:#fff;}
+.admin-main{flex:1;background:#f5f5f5;padding:30px;overflow-x:auto;}
+.admin-main h2{font-size:32px;margin-bottom:20px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:26px;}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;}
+.stat-card .sicon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin-bottom:12px;}
+.stat-card small{color:var(--gray);font-size:11px;letter-spacing:1px;}
+.stat-card .snum{font-family:'Anton';font-size:30px;}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);}
+th{font-size:11px;letter-spacing:1px;color:var(--gray);background:#fafafa;}
+td select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;}
+@media(max-width:760px){.admin-side{width:70px;}.admin-side .nav-item span{display:none;}.admin-main{padding:16px;}}
+#adminLogin{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px;width:100%;max-width:360px;text-align:center;}
+.login-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:16px 0;text-align:center;font-size:16px;letter-spacing:4px;}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- ============ SITE ============ -->
+<div id="siteView">
+  <nav id="navbar">
+    <div class="logo-wrap" onclick="go('home')" style="cursor:pointer">
+      <div class="logo-badge">ST</div>
+      <div class="logo-text"><b>Sai Traders</b><span>COCA-COLA DISTRIBUTOR</span></div>
+    </div>
+    <div class="nav-links">
+      <a data-nav="home" class="active" onclick="go('home')">Home</a>
+      <a data-nav="products" onclick="go('products')">Products</a>
+      <a data-nav="track" onclick="go('track')">Track Order</a>
+      <a data-nav="contact" onclick="go('contact')">Contact</a>
+      <a data-nav="admin" onclick="go('admin')">Admin</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button id="mobileMenuBtn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+    </div>
+  </nav>
+  <div id="mobileMenu">
+    <a onclick="go('home')">Home</a><a onclick="go('products')">Products</a>
+    <a onclick="go('track')">Track Order</a><a onclick="go('contact')">Contact</a><a onclick="go('admin')">Admin</a>
+  </div>
+
+  <!-- HOME -->
+  <section id="page-home">
+    <div id="hero">
+      <div id="heroScrollTrack">
+        <div id="heroSticky">
+          <div class="ghost-word">CHILL • FRESH • CHILL</div>
+          <div class="bottle-stage">
+            <div id="bottleWrap">
+              <div class="cap" id="cap">COKE</div>
+              <div class="fizz" id="fizz"></div>
+              <div class="neck"></div>
+              <div class="body-b"></div>
+              <div class="label"><b>Sai</b><i>TRADERS</i><small>DISTRIBUTOR</small></div>
+              <div class="bubble" style="width:10px;height:10px;left:40px;top:200px;"></div>
+              <div class="bubble" style="width:7px;height:7px;left:150px;top:250px;"></div>
+              <div class="bubble" style="width:12px;height:12px;left:100px;top:300px;"></div>
+              <div class="bubble" style="width:6px;height:6px;left:60px;top:340px;"></div>
+              <div class="bubble" style="width:9px;height:9px;left:140px;top:160px;"></div>
+            </div>
+          </div>
+          <div class="scroll-hint"><span id="scrollHintText">SCROLL TO OPEN</span><div class="bar"></div></div>
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot"></span>AUTHORISED DISTRIBUTOR</div>
+            <h1>TASTE THE<br><span class="accent">FEELING.</span><br>DELIVERED.</h1>
+            <p>Wholesale Coca-Cola cases at real distributor prices. Cold. Fresh. At your doorstep in Deoria &amp; nearby.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" onclick="go('products')">Shop Beverages →</a>
+              <a class="btn btn-outline" href="tel:+919336543886">Call to Order</a>
+            </div>
+            <div class="trust-row"><span>🚚 Same-Day Delivery</span><span>🛡️ 100% Authentic</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee"><div class="marquee-track">
+      <span>COCA-COLA <i>⚡</i> SPRITE <i>⚡</i> FANTA <i>⚡</i> THUMS UP <i>⚡</i> MAAZA <i>⚡</i> LIMCA <i>⚡</i></span>
+      <span>COCA-COLA <i>⚡</i> SPRITE <i>⚡</i> FANTA <i>⚡</i> THUMS UP <i>⚡</i> MAAZA <i>⚡</i> LIMCA <i>⚡</i></span>
+    </div></div>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="ficon">📦</div><h3>Distributor Prices</h3><p>Case-pack pricing, no middleman.</p></div>
+      <div class="feature-card"><div class="ficon">🚚</div><h3>Home Delivery</h3><p>Fast doorstep delivery.</p></div>
+      <div class="feature-card"><div class="ficon">⏱️</div><h3>Same-Day Dispatch</h3><p>Order before 4pm.</p></div>
+      <div class="feature-card"><div class="ficon">🛡️</div><h3>100% Genuine</h3><p>Direct from Coca-Cola.</p></div>
+    </div>
+
+    <div class="section-pad">
+      <div class="section-head">
+        <div><div class="section-eyebrow">THE LINE-UP</div><h2>Every Beverage. Every Brand.</h2></div>
+        <a onclick="go('products')" style="font-weight:600;border-bottom:1.5px solid #000;cursor:pointer;font-size:13px;">View all →</a>
+      </div>
+      <div class="product-grid" id="homeGrid"></div>
+    </div>
+
+    <div class="bulk-cta">
+      <div class="big-ghost">ORDER<br>NOW</div>
+      <div class="container">
+        <h2>Bulk Order?<br>Call Us Direct.</h2>
+        <p>For shops, restaurants, weddings &amp; events — we deliver crates to your doorstep.</p>
+        <a class="btn-black" href="tel:+919336543886">Call 93365 43886</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS PAGE -->
+  <section id="page-products" class="hidden">
+    <div class="page">
+      <div class="section-eyebrow">CATALOG</div>
+      <h2>All Beverages</h2>
+      <input id="searchBox" placeholder="Search beverages..." oninput="renderProducts()" style="padding:13px 16px;border:1px solid var(--line);border-radius:30px;width:100%;max-width:340px;margin-bottom:24px;font-family:inherit;">
+      <div class="product-grid" id="allGrid"></div>
+    </div>
+  </section>
+
+  <!-- TRACK -->
+  <section id="page-track" class="hidden">
+    <div class="page">
+      <h2>Track Order</h2>
+      <div class="track-row">
+        <input id="trackInput" placeholder="Enter order number (ST240001)">
+        <button class="btn btn-primary" onclick="trackOrder()">🔎 Track</button>
+      </div>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+  <section id="page-contact" class="hidden">
+    <div class="page">
+      <h2>Contact Us</h2>
+      <div style="display:grid;gap:14px;max-width:480px;">
+        <div class="feature-card"><div class="ficon">📞</div><h3>Phone / WhatsApp</h3><p><a href="tel:+919336543886">+91 93365 43886</a></p></div>
+        <div class="feature-card"><div class="ficon">📍</div><h3>Service Area</h3><p>Deoria &amp; nearby areas</p></div>
+        <div class="feature-card"><div class="ficon">⏰</div><h3>Timing</h3><p>Mon–Sun, 9am – 8pm</p></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="logo-wrap"><div class="logo-badge">ST</div><div class="logo-text" style="color:#fff"><b>Sai Traders</b><span style="color:#999">AUTHORISED COCA-COLA DISTRIBUTOR</span></div></div>
+        <p>Wholesale beverage distribution for shops, restaurants, events &amp; homes. Genuine cases at distributor prices, delivered fast.</p>
+      </div>
+      <div><div class="foot-h">SHOP</div><a onclick="go('products')">All Beverages</a><a onclick="go('track')">Track Order</a><a onclick="go('contact')">Contact</a></div>
+      <div><div class="foot-h">CONTACT</div><a href="tel:+919336543886">📞 +91 93365 43886</a><a>🚚 Same-day delivery</a><a>📍 Deoria &amp; nearby</a></div>
+    </div>
+    <div class="copyright">© 2026 Sai Traders. Coca-Cola® and product names are trademarks of The Coca-Cola Company.</div>
+  </footer>
+</div>
+<!-- ============ CART DRAWER ============ -->
+<div id="cartDrawer">
+  <div class="cart-head"><h3>🛍️ Your Cart</h3><button onclick="closeCart()" style="font-size:20px;">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+<!-- ============ ADMIN ============ -->
+<div id="adminLoginView" class="hidden">
+  <div id="adminLogin">
+    <div class="login-card">
+      <div class="logo-badge" style="margin:0 auto 12px;">ST</div>
+      <h3 style="font-size:22px;">ADMIN LOGIN</h3>
+      <input id="adminPin" type="password" placeholder="Enter PIN" maxlength="6">
+      <button class="checkout-btn" onclick="adminLogin()">Login</button>
+      <p style="font-size:11px;color:#aaa;margin-top:12px;">Default PIN: 1234</p>
+      <p style="font-size:12px;margin-top:10px;cursor:pointer;color:var(--red)" onclick="go('home')">← Back to site</p>
+    </div>
+    </div>
+</div>
+<div id="adminView" class="hidden">
+  <div class="admin-side">
+    <div class="logo-wrap" style="margin-bottom:26px;"><div class="logo-badge">ST</div><div class="logo-text" style="color:#fff"><b>Sai Traders</b><span style="color:#999">ADMIN</span></div></div>
+    <div class="nav-item active" data-tab="overview" onclick="adminTab('overview')">📊 <span>Overview</span></div>
+    <div class="nav-item" data-tab="orders" onclick="adminTab('orders')">🛍️ <span>Orders</span></div>
+    <div class="nav-item" data-tab="products" onclick="adminTab('products')">📦 <span>Products</span></div>
+    <div class="nav-item" onclick="adminLogout()" style="margin-top:30px;color:#f66;">🚪 <span>Logout</span></div>
+  </div>
+  <div class="admin-main">
+    <div id="tab-overview">
+      <h2>Overview</h2>
+      <div class="stat-grid" id="statGrid"></div>
+      <h3 style="font-family:'Poppins';font-size:16px;margin-bottom:12px;">Recent Orders</h3>
+      <div style="overflow-x:auto;"><table id="recentTable"></table></div>
+    </div>
+    <div id="tab-orders" class="hidden">
+      <h2>Orders</h2>
+      <div style="overflow-x:auto;"><table id="ordersTable"></table></div>
+    </div>
+    <div id="tab-products" class="hidden">
+      <h2>Products &amp; Pricing</h2>
+      <div style="overflow-x:auto;"><table id="productsTable"></table></div>
+    </div>
+  </div>
+</div>
+<script>
+  /* ============ DATA ============ */
+const PRODUCTS = [
+ {id:1,name:"Coca-Cola Classic",desc:"The original refreshing taste. Case pack for distributors.",color:"linear-gradient(135deg,#E4131A,#8d090d)",label:"Coca-Cola",variants:[{v:"250ml x 30 (Case)",p:540,m:600},{v:"750ml x 24 (Case)",p:900,m:1000},{v:"2L x 9 (Case)",p:855,m:950}]},
+ {id:2,name:"Thums Up",desc:"Strong Cola. Strong Taste. India's beloved cola.",color:"linear-gradient(135deg,#1a1a2e,#0A0A0A)",label:"Thums Up",variants:[{v:"250ml x 30 (Case)",p:540,m:600},{v:"750ml x 24 (Case)",p:900,m:1000},{v:"2L x 9 (Case)",p:855,m:950}]},
+ {id:3,name:"Sprite",desc:"Crisp, clean lemon-lime taste. Refreshing case pack.",color:"linear-gradient(135deg,#00A651,#006B34)",label:"Sprite",variants:[{v:"250ml x 30 (Case)",p:540,m:600},{v:"750ml x 24 (Case)",p:900,m:1000},{v:"2L x 9 (Case)",p:855,m:950}]},
+ {id:4,name:"Fanta Orange",desc:"Bright, bubbly orange soda. Distributor multipack.",color:"linear-gradient(135deg,#FF8300,#E05500)",label:"Fanta",variants:[{v:"250ml x 30 (Case)",p:540,m:600},{v:"750ml x 24 (Case)",p:900,m:1000}]},
+ {id:5,name:"Limca",desc:"Fresh lime-lemony sparkle. Bulk case for distributors.",color:"linear-gradient(135deg,#C8DC28,#8FA800)",label:"Limca",variants:[{v:"250ml x 30 (Case)",p:540,m:600},{v:"750ml x 24 (Case)",p:900,m:1000}]},
+ {id:6,name:"Maaza Mango",desc:"The mango among mangos. Delicious Alphonso mango drink.",color:"linear-gradient(135deg,#FFB300,#E07800)",label:"Maaza",variants:[{v:"250ml x 30 (Case)",p:630,m:720},{v:"600ml x 24 (Case)",p:840,m:920},{v:"1.2L x 12 (Case)",p:780,m:860}]},
+ {id:7,name:"Coke Zero Sugar",desc:"Zero sugar. Zero calories. Real Coke taste.",color:"linear-gradient(135deg,#333,#0A0A0A)",label:"Coke Zero",variants:[{v:"300ml x 24 (Case)",p:720,m:840},{v:"750ml x 24 (Case)",p:900,m:1000}]},
+ {id:8,name:"Kinley Water",desc:"Pure, safe drinking water. Trusted case pack.",color:"linear-gradient(135deg,#00AEEF,#0072BC)",label:"Kinley",variants:[{v:"500ml x 24 (Case)",p:240,m:360},{v:"1L x 12 (Case)",p:240,m:300},{v:"2L x 9 (Case)",p:270,m:330}]},
+ {id:9,name:"Minute Maid Pulpy",desc:"Real orange juice with pulpy bits. Refreshing pack.",color:"linear-gradient(135deg,#FF9E1B,#F26522)",label:"Minute Maid",variants:[{v:"400ml x 24 (Case)",p:720,m:840},{v:"1L x 12 (Case)",p:900,m:990}]},
+];
+  let cart = JSON.parse(localStorage.getItem('st_cart')||'[]');
+let orders = JSON.parse(localStorage.getItem('st_orders')||'[]');
+const selectedVariant = {};
+  /* ============ NAV ============ */
+function go(page){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('siteView').classList.remove('hidden');
+  document.getElementById('adminView').classList.add('hidden');
+  document.getElementById('adminLoginView').classList.add('hidden');
+  if(page==='admin'){
+    document.getElementById('siteView').classList.add('hidden');
+    if(sessionStorage.getItem('st_admin')==='1'){showAdmin();}
+    else document.getElementById('adminLoginView').classList.remove('hidden');
+    return;
+  }
+  ['home','products','track','contact'].forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('hidden',p!==page);
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
+  window.scrollTo(0,0);
+}
+/* ============ PRODUCTS RENDER ============ */
+function pcard(p){
+  const sel = selectedVariant[p.id]||0, vr = p.variants[sel];
+  const off = Math.round((1-vr.p/vr.m)*100);
+  return `<div class="pcard">
+    <div class="pcard-media" style="background:${p.color}">
+      <span class="badge">${off}% OFF</span><span class="badge-brand">COCA-COLA</span>${p.label}
+    </div>
+    <div class="pcard-body">
+      <h3>${p.name}</h3><p class="desc">${p.desc}</p>
+      <div class="variant-row">${p.variants.map((v,i)=>
+        `<button class="variant-pill ${i===sel?'active':''}" onclick="selectVariant(${p.id},${i})">${v.v}</button>`).join('')}</div>
+      <div class="price-row">
+        <div><span class="price">₹${vr.p}</span><span class="mrp">₹${vr.m}</span></div>
+        <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+      </div>
+    </div>
+  </div>`;
+}
+  function selectVariant(id,i){selectedVariant[id]=i;renderProducts();}
+function renderProducts(){
+  document.getElementById('homeGrid').innerHTML = PRODUCTS.slice(0,6).map(pcard).join('');
+  const q=(document.getElementById('searchBox')?.value||'').toLowerCase();
+  document.getElementById('allGrid').innerHTML = PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)).map(pcard).join('');
+}
+  /* ============ CART ============ */
+function saveCart(){localStorage.setItem('st_cart',JSON.stringify(cart));updateCartUI();}
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id), vi=selectedVariant[id]||0, v=p.variants[vi];
+  const ex=cart.find(c=>c.id===id&&c.vi===vi);
+  if(ex)ex.qty++;else cart.push({id,vi,qty:1,name:p.name,variant:v.v,price:v.p,color:p.color,label:p.label});
+  saveCart();toast(`${p.name} added to cart 🛒`);
+}
+function changeQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);saveCart();}
+function updateCartUI(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,c)=>s+c.qty,0);
+  const box=document.getElementById('cartItems'),foot=document.getElementById('cartFoot');
+  if(!cart.length){
+    box.innerHTML=`<div class="cart-empty">🛍️<br><br>Cart is empty<br><br><button class="btn btn-primary" onclick="closeCart();go('products')">Shop now</button></div>`;
+    foot.innerHTML='';return;
+  }
+  box.innerHTML=cart.map((c,i)=>`<div class="citem">
+    <div class="cthumb" style="background:${c.color}">${c.label}</div>
+    <div class="cinfo"><b>${c.name}</b><span>${c.variant}</span><br><b style="color:var(--red)">₹${c.price*c.qty}</b></div>
+    <div class="qty-ctrl"><button onclick="changeQty(${i},-1)">−</button><b>${c.qty}</b><button onclick="changeQty(${i},1)">+</button></div>
+  </div>`).join('');
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  foot.innerHTML=`<div class="cart-total"><span>Total</span><span style="color:var(--red)">₹${total}</span></div>
+  <div id="checkoutForm" class="hidden">
+    <input id="cName" placeholder="Full Name">
+    <input id="cPhone" placeholder="Phone Number" type="tel">
+    <textarea id="cAddr" placeholder="Delivery Address" rows="2"></textarea>
+    <select id="cPay"><option value="COD">Cash on Delivery</option><option value="UPI">UPI on Delivery</option></select>
+    <button class="checkout-btn" onclick="placeOrder()">Place Order — ₹${total}</button>
+  </div>
+  <button class="checkout-btn" id="showCheckout" onclick="document.getElementById('checkoutForm').classList.remove('hidden');this.classList.add('hidden')">Checkout →</button>`;
+}
+  function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('show');updateCartUI();}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function placeOrder(){
+  const name=cName.value.trim(),phone=cPhone.value.trim(),addr=cAddr.value.trim();
+  if(!name||!phone||!addr)return toast('Please fill all details ⚠️');
+  const d=new Date();
+  const num='ST'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+String(Math.floor(Math.random()*900)+100);
+  orders.unshift({num,name,phone,addr,pay:cPay.value,items:cart,total:cart.reduce((s,c)=>s+c.price*c.qty,0),status:'pending',ts:d.toISOString()});
+  localStorage.setItem('st_orders',JSON.stringify(orders));
+  cart=[];saveCart();closeCart();
+  go('track');document.getElementById('trackInput').value=num;trackOrder();
+  toast(`Order placed! #${num} ✅`);
+}
+  /* ============ TRACK ============ */
+const STEPS=['pending','confirmed','out for delivery','delivered'];
+function trackOrder(){
+  const q=document.getElementById('trackInput').value.trim().toUpperCase();
+  const o=orders.find(x=>x.num===q);
+  const box=document.getElementById('trackResult');
+  if(!o){box.innerHTML='<p style="color:var(--red);margin-top:16px;">❌ Order not found. Check your order number.</p>';return;}
+  const si=Math.max(STEPS.indexOf(o.status),0);
+  box.innerHTML=`<div class="feature-card" style="max-width:560px;">
+    <h3 style="font-family:'Anton';font-size:20px;">#${o.num}</h3>
+    <p style="margin:6px 0;">${o.name} • ${o.phone}<br>${o.addr}</p>
+    <div class="status-steps">${STEPS.map((s,i)=>`<div class="step ${i<=si?'done':''}">${s.toUpperCase()}</div>`).join('')}</div>
+    ${o.items.map(c=>`<p style="font-size:13px;">• ${c.name} (${c.variant}) × ${c.qty} — ₹${c.price*c.qty}</p>`).join('')}
+    <p style="margin-top:10px;"><b>Total: <span style="color:var(--red)">₹${o.total}</span></b> • ${o.pay}</p>
+  </div>`;
+}
+  /* ============ ADMIN ============ */
+function adminLogin(){
+  if(document.getElementById('adminPin').value==='1234'){sessionStorage.setItem('st_admin','1');showAdmin();}
+  else toast('Wrong PIN ❌');
+}
+function adminLogout(){sessionStorage.removeItem('st_admin');go('home');}
+function showAdmin(){
+  document.getElementById('adminLoginView').classList.add('hidden');
+  document.getElementById('adminView').classList.remove('hidden');
+  adminTab('overview');
+}
+function adminTab(t){
+  ['overview','orders','products'].forEach(x=>{
+    document.getElementById('tab-'+x).classList.toggle('hidden',x!==t);
+  });
+  document.querySelectorAll('.admin-side .nav-item[data-tab]').forEach(n=>n.classList.toggle('active',n.dataset.tab===t));
+  renderAdmin();
+}
+  function renderAdmin(){
+  const pending=orders.filter(o=>o.status!=='delivered').length;
+  const delivered=orders.filter(o=>o.status==='delivered').length;
+  const rev=orders.reduce((s,o)=>s+o.total,0);
+  statGrid.innerHTML=[['🛍️','TOTAL ORDERS',orders.length,'#3b82f6'],['🚚','PENDING',pending,'#f97316'],['✅','DELIVERED',delivered,'#22c55e'],['₹','REVENUE','₹'+rev,'#E4131A']]
+    .map(([i,l,v,c])=>`<div class="stat-card"><div class="sicon" style="background:${c}">${i}</div><small>${l}</small><div class="snum">${v}</div></div>`).join('');
+  const rows=o=>`<tr><td>${o.num}</td><td>${o.name}</td><td>${o.phone}</td><td>₹${o.total}</td><td>${o.pay}</td>
+    <td><select onchange="setStatus('${o.num}',this.value)">${STEPS.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`;
+  const head='<tr><th>ORDER #</th><th>CUSTOMER</th><th>PHONE</th><th>TOTAL</th><th>PAY</th><th>STATUS</th></tr>';
+  recentTable.innerHTML=head+orders.slice(0,5).map(rows).join('');
+  ordersTable.innerHTML=head+(orders.length?orders.map(rows).join(''):'<tr><td colspan="6">No orders yet</td></tr>');
+  productsTable.innerHTML='<tr><th>NAME</th><th>BRAND</th><th>VARIANTS</th></tr>'+PRODUCTS.map(p=>
+    `<tr><td><b>${p.name}</b></td><td>Coca-Cola</td><td>${p.variants.map(v=>`${v.v} @ ₹${v.p}`).join(' • ')}</td></tr>`).join('');
+}
+function setStatus(num,s){
+  const o=orders.find(x=>x.num===num);if(o){o.status=s;localStorage.setItem('st_orders',JSON.stringify(orders));renderAdmin();toast('Status updated ✅');}
+}
+/* ============ TOAST ============ */
+let toastT;
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);
+}
+  /* ============ HERO SCROLL ANIMATION ============ */
+function heroScroll(){
+  const track=document.getElementById('heroScrollTrack');if(!track)return;
+  const rect=track.getBoundingClientRect();
+  const total=track.offsetHeight-window.innerHeight;
+  let p=Math.max(0,Math.min(1,-rect.top/total));
+  // Cap pops off (0 → .35)
+  const capP=Math.min(1,p/.35);
+  cap.style.transform=`translateX(-50%) translate(${capP*90}px,${-capP*160}px) rotate(${capP*50}deg)`;
+  cap.style.opacity=1-capP*.15;
+  // Fizz burst (.2 → .7)
+  const fz=Math.max(0,Math.min(1,(p-.2)/.5));
+  fizz.style.height=(fz*130)+'px';fizz.style.opacity=fz*(1-Math.max(0,(p-.75)/.25));
+  // Bottle tilt + rise
+  bottleWrap.style.transform=`rotate(${p*-14}deg) translateY(${p*-30}px) scale(${1+p*.08})`;
+  // Bubbles float
+  document.querySelectorAll('.bubble').forEach((b,i)=>{
+    const bp=Math.max(0,Math.min(1,(p-.15-i*.05)/.5));
+    b.style.opacity=bp>0&&bp<1?.8:0;
+    b.style.transform=`translateY(${-bp*220}px)`;
+  });
+  scrollHintText.parentElement.style.opacity=1-p*2.5;
+}
+window.addEventListener('scroll',heroScroll,{passive:true});
+/* ============ INIT ============ */
+renderProducts();updateCartUI();heroScroll();
+</script>
+</body>
+</html>
